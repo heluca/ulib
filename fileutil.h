@@ -301,13 +301,17 @@ void FSPath::normalize()
 #if PLATFORM_WIN
   std::replace(path.begin(), path.end(), '\\', '/');
 #endif
-  size_t n = 0;
+  // preserve the "//" in a URL scheme separator (e.g. https://) so URLs survive normalization
+  size_t scheme = path.find("://");
+  size_t n = scheme != std::string::npos ? scheme + 3 : 0;
   while((n = path.find("//", n)) != std::string::npos)
     path.replace(n, 2, "/");
 }
 
 bool FSPath::isAbsolute() const
 {
+  if(path.find("://") != std::string::npos)
+    return true;  // a URL (scheme://...) is an absolute location
 #if PLATFORM_WIN
   return path.size() > 1 && path[1] == ':';
 #else
