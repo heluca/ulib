@@ -40,7 +40,7 @@ struct IOStream
   virtual size_t size() const = 0;
   virtual size_t readp(void** pdest, size_t len) = 0;  // read into buffer owned by stream
   virtual int type() const = 0;
-  enum StreamType { MEMSTREAM = 1, FILESTREAM = 2, UIDOCSTREAM = 4 };
+  enum StreamType { MEMSTREAM = 1, FILESTREAM = 2, UIDOCSTREAM = 4, WEBDAVSTREAM = 8 };
 
   size_t write(const char* s) { return write(s, strlen(s)); }
   IOStream& operator<<(const char* s) { write(s); return *this; }
